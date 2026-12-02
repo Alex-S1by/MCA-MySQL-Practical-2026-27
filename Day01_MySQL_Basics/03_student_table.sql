@@ -1,0 +1,33 @@
+/*
+Purpose:
+Creates a Student table.
+
+Concepts:
+PRIMARY KEY, AUTO_INCREMENT, NOT NULL,
+UNIQUE, CHECK and FOREIGN KEY.
+*/
+
+USE college_db;
+
+CREATE TABLE IF NOT EXISTS student
+(
+    student_id INT PRIMARY KEY AUTO_INCREMENT,
+
+    student_name VARCHAR(60) NOT NULL,
+
+    email VARCHAR(100) UNIQUE NOT NULL,
+
+    age INT CHECK (age >= 18),
+
+    admission_date DATE NOT NULL,
+
+    status VARCHAR(20) DEFAULT 'Active',
+
+    department_id INT NOT NULL,
+
+    FOREIGN KEY (department_id)
+    REFERENCES department(department_id)
+);
+
+-- Display table structure
+DESCRIBE student;
