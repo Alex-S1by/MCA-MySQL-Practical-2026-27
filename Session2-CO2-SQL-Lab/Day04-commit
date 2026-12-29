@@ -1,0 +1,30 @@
+-- CO2 - Day 05
+-- Activity 5: Transaction Management - COMMIT
+-- Scenario: College Training and Placement Management System
+
+USE college_db;
+
+START TRANSACTION;
+
+-- Q1. Display existing course fee
+SELECT course_name, course_fee
+FROM course
+WHERE course_id = 1;
+
+-- Q2. Increase course fee by 500
+UPDATE course
+SET course_fee = course_fee + 500
+WHERE course_id = 1;
+
+-- Q3. Verify updated fee
+SELECT course_name, course_fee
+FROM course
+WHERE course_id = 1;
+
+-- Q4. Permanently save changes
+COMMIT;
+
+-- Q5. Verify committed changes
+SELECT course_name, course_fee
+FROM course
+WHERE course_id = 1;

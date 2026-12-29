@@ -1,0 +1,43 @@
+-- CO2 - Day 06
+-- Activity 6: Transaction Management - ROLLBACK
+-- Scenario: College Training and Placement Management System
+
+USE college_db;
+
+START TRANSACTION;
+
+-- Q1. Display current course fee
+SELECT course_name, course_fee
+FROM course
+WHERE course_id = 2;
+
+-- Q2. Update fee to an incorrect amount
+UPDATE course
+SET course_fee = 20000
+WHERE course_id = 2;
+
+-- Q3. Display modified fee
+SELECT course_name, course_fee
+FROM course
+WHERE course_id = 2;
+
+-- Q4. Undo the changes
+ROLLBACK;
+
+-- Q5. Verify original fee
+SELECT course_name, course_fee
+FROM course
+WHERE course_id = 2;
+
+-- Q6. Perform another update and commit
+START TRANSACTION;
+
+UPDATE course
+SET course_fee = course_fee + 500
+WHERE course_id = 2;
+
+COMMIT;
+
+SELECT course_name, course_fee
+FROM course
+WHERE course_id = 2;

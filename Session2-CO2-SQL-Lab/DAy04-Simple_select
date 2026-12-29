@@ -1,0 +1,33 @@
+-- CO2 - Day 07
+-- Activity 7: Simple SELECT Statements
+-- Scenario: College Training and Placement Management System
+
+USE college_db;
+
+-- Q1. Display all students
+SELECT * FROM student;
+
+-- Q2. Display all training programmes
+SELECT * FROM course;
+
+-- Q3. Display all registrations
+SELECT * FROM registrations;
+
+-- Q4. Display student name, department and CGPA
+SELECT s.student_name, d.department_name, s.cgpa
+FROM student s
+JOIN department d
+ON s.department_id = d.department_id;
+
+-- Q5. Display course name and fee
+SELECT course_name, course_fee
+FROM course;
+
+-- Q6. Display selected registration columns
+SELECT student_id, course_id, status
+FROM registrations;
+
+-- Q7. Display student names and CGPA using aliases
+SELECT student_name AS Student_Name,
+       cgpa AS Academic_Score
+FROM student;

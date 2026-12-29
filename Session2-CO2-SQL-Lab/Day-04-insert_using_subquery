@@ -1,0 +1,48 @@
+-- CO2 - Day 04
+-- Activity 4: Inserting Records Using Subquery
+-- Scenario: College Training and Placement Management System
+
+USE college_db;
+
+-- Q1. Insert students eligible for scholarship
+INSERT INTO scholarship_students
+(student_id, student_name, department, cgpa)
+SELECT s.student_id,
+       s.student_name,
+       d.department_name,
+       s.cgpa
+FROM student s
+JOIN department d
+ON s.department_id = d.department_id
+WHERE s.cgpa >= 8.0
+AND s.student_id NOT IN (
+    SELECT student_id
+    FROM scholarship_students
+);
+
+-- Q2. Display scholarship students
+SELECT * FROM scholarship_students;
+
+-- Q3. Make another student eligible
+UPDATE student
+SET cgpa = 8.20
+WHERE email = 'neha@gmail.com';
+
+-- Q4. Insert newly eligible students
+INSERT INTO scholarship_students
+(student_id, student_name, department, cgpa)
+SELECT s.student_id,
+       s.student_name,
+       d.department_name,
+       s.cgpa
+FROM student s
+JOIN department d
+ON s.department_id = d.department_id
+WHERE s.cgpa >= 8.0
+AND s.student_id NOT IN (
+    SELECT student_id
+    FROM scholarship_students
+);
+
+-- Q5. Verify scholarship records
+SELECT * FROM scholarship_students;
